@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Port Killer</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="titlebar" data-tauri-drag-region>
+      <span class="wordmark" data-tauri-drag-region>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="5.25" />
+          <path class="gap" d="M2.5 13.5 13.5 2.5" />
+          <path class="slash" d="M2.5 13.5 13.5 2.5" />
+        </svg>
+        Port Killer
+      </span>
+      <div class="window-controls">
+        <button id="win-min" aria-label="Minimize">
+          <svg viewBox="0 0 10 10"><path d="M0 5.5h10" /></svg>
+        </button>
+        <button id="win-max" aria-label="Maximize">
+          <svg viewBox="0 0 10 10"><rect class="max" x=".5" y=".5" width="9" height="9" rx="1" /><path class="restore" d="M.5 2.5h7v7h-7zM2.5 2.5v-2h7v7h-2" /></svg>
+        </button>
+        <button id="win-close" aria-label="Close">
+          <svg viewBox="0 0 10 10"><path d="m.5.5 9 9m0-9-9 9" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5" />
+          <path d="m10.5 10.5 3 3" />
+        </svg>
+        <input
+          id="search"
+          type="text"
+          placeholder="Port, process or folder"
+          aria-label="Search by port, process or folder"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus
+        />
+        <kbd>/</kbd>
+      </label>
+      <div class="filter" role="group" aria-label="Show">
+        <span class="thumb" aria-hidden="true"></span>
+        <button id="filter-dev" aria-pressed="true">Dev <span class="count"></span></button>
+        <button id="filter-all" aria-pressed="false">All <span class="count"></span></button>
+      </div>
+    </div>
+
+    <main>
+      <ul id="list" aria-label="Listening ports"></ul>
+      <div id="empty" hidden>
+        <h2></h2>
+        <p></p>
+        <button class="btn" hidden></button>
+      </div>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
